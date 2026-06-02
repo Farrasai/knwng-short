@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Converter & Shortener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark:   #004D2E;
+    --green-main:   #006B3F;
+    --green-mid:    #0F8B52;
+    --green-light:  #1aab65;
+    --green-pale:   #E6F4EE;
+    --green-border: #A8D5BC;
+    --gold:         #E8C547;
+    --gold-dark:    #B89628;
+    --bg:           #F0F5F2;
+    --surface:      #FFFFFF;
+    --surface2:     #F7FAF8;
+    --text-primary: #0E1F18;
+    --text-sec:     #3A5045;
+    --text-muted:   #7D9E8D;
+    --border:       rgba(0,107,63,0.15);
+    --border-soft:  rgba(0,107,63,0.08);
+    --radius:       16px;
+    --radius-sm:    10px;
+    --shadow:       0 8px 32px rgba(0,107,63,0.10), 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-card:  0 4px 24px rgba(0,107,63,0.08), 0 1px 4px rgba(0,0,0,0.04);
+    --transition:   0.22s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── BACKGROUND PATTERN ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(0,107,63,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(14,139,82,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    z-index: 10;
+    background: var(--green-main);
+    padding: 0 2rem;
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .logo-badge {
+    width: 52px;
+    height: 52px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    backdrop-filter: blur(4px);
+  }
+
+  .logo-badge svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-text h1 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .header-text p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: var(--gold);
+    color: #4A3200;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN ── */
+  main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  /* ── PLATFORM SELECTOR ── */
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 1.75rem;
+  }
+
+  .platform-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 0.5rem 0.85rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .platform-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--green-pale);
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .platform-btn:hover::before { opacity: 1; }
+
+  .platform-btn.active {
+    border-color: var(--green-main);
+    background: var(--green-pale);
+    box-shadow: 0 0 0 3px rgba(0,107,63,0.12);
+  }
+
+  .platform-btn.active::before { opacity: 0; }
+
+  .platform-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .platform-icon svg { width: 22px; height: 22px; }
+
+  .platform-btn .pname {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-sec);
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.01em;
+  }
+
+  .platform-btn.active .pname { color: var(--green-main); }
+
+  .active-dot {
+    display: none;
+    width: 6px;
+    height: 6px;
+    background: var(--green-main);
+    border-radius: 50%;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+
+  .platform-btn.active .active-dot { display: block; }
+
+  /* Platform icon colors */
+  .icon-wa   { background: #E8F5E9; }
+  .icon-tg   { background: #E3F2FD; }
+  .icon-ig   { background: #FCE4EC; }
+  .icon-x    { background: #FAFAFA; border: 1px solid #EEE; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-soft);
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ── INPUT ROW ── */
+  .input-group {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .input-wrap {
+    flex: 1;
+    position: relative;
+  }
+
+  .input-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    pointer-events: none;
+    display: none;
+  }
+
+  .input-wrap.has-prefix .input-prefix { display: block; }
+  .input-wrap.has-prefix input { padding-left: 52px; }
+
+  input[type="text"] {
+    width: 100%;
+    height: 54px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 1rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--surface2);
+    transition: var(--transition);
+    outline: none;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--green-main);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(0,107,63,0.10);
+  }
+
+  input[type="text"].error {
+    border-color: #D32F2F;
+    box-shadow: 0 0 0 3px rgba(211,47,47,0.10);
+  }
+
+  input[type="text"]::placeholder { font-weight: 500; color: var(--text-muted); }
+
+  .btn-generate {
+    height: 54px;
+    padding: 0 1.5rem;
+    background: var(--green-main);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-generate:hover { background: var(--green-mid); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,107,63,0.25); }
+  .btn-generate:active { transform: translateY(0); }
+
+  .error-msg {
+    font-size: 0.78rem;
+    color: #C62828;
+    font-weight: 600;
+    margin-top: 8px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .error-msg.show { display: flex; }
+
+  /* ── RESULT SECTION ── */
+  .result-section {
+    margin-top: 1.5rem;
+    display: none;
+  }
+
+  .result-section.show { display: block; }
+
+  /* ── URL DISPLAY ── */
+  .url-row {
+    display: flex;
+    align-items: center;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+  }
+
+  .url-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--green-pale);
+    border-right: 1.5px solid var(--border);
+    padding: 0 12px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .url-value {
+    flex: 1;
+    padding: 0 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .btn-copy {
+    height: 44px;
+    padding: 0 14px;
+    background: transparent;
+    border: none;
+    border-left: 1.5px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--green-main);
+    transition: var(--transition);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .btn-copy:hover { background: var(--green-pale); }
+  .btn-copy.copied { color: #1B5E20; }
+
+  /* ── SHORTEN BUTTON ── */
+  .btn-shorten {
+    width: 100%;
+    height: 46px;
+    background: linear-gradient(135deg, var(--green-main), var(--green-mid));
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-shorten:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,107,63,0.28); }
+  .btn-shorten:active { transform: translateY(0); }
+  .btn-shorten:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ── SPINNER ── */
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── SHORTLINK RESULT ── */
+  .shortlink-box {
+    margin-top: 1.25rem;
+    display: none;
+  }
+
+  .shortlink-box.show { display: block; }
+
+  .shortlink-label-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .pill-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: #4A3200;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .shortlink-url-row {
+    display: flex;
+    align-items: center;
+    background: var(--green-dark);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .shortlink-value {
+    flex: 1;
+    padding: 0 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #A8D5BC;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-copy-short {
+    height: 50px;
+    padding: 0 16px;
+    background: var(--green-main);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    transition: var(--transition);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .btn-copy-short:hover { background: var(--green-mid); }
+  .btn-copy-short.copied { background: #1B5E20; }
+
+  /* ── QR CODE ── */
+  .qr-section {
+    margin-top: 1.25rem;
+    display: none;
+  }
+
+  .qr-section.show { display: block; }
+
+  .qr-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+  }
+
+  #qr-canvas {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #qr-canvas canvas, #qr-canvas img {
+    width: 100px !important;
+    height: 100px !important;
+  }
+
+  .qr-info p {
+    font-size: 0.8rem;
+    color: var(--text-sec);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .btn-qr-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-pale);
+    color: var(--green-main);
+    border: 1.5px solid var(--green-border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .btn-qr-download:hover { background: var(--green-border); }
+
+  /* ── API Error ── */
+  .api-error {
+    background: #FFEBEE;
+    border: 1px solid #FFCDD2;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    color: #C62828;
+    font-weight: 600;
+    margin-top: 10px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .api-error.show { display: flex; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.25rem 0;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── TIPS CARD ── */
+  .tips-card {
+    background: var(--green-pale);
+    border: 1.5px solid var(--green-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tips-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--green-main);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tips-icon svg { width: 14px; height: 14px; }
+
+  .tips-card p {
+    font-size: 0.78rem;
+    color: var(--text-sec);
+    line-height: 1.55;
+  }
+
+  .tips-card strong { color: var(--green-main); font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: var(--green-dark);
+    padding: 1.25rem 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--green-dark);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    z-index: 1000;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .header-inner { gap: 0.75rem; }
+    .header-badge { display: none; }
+    .platform-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .card { padding: 1.25rem; }
+    .input-group { flex-direction: column; }
+    .btn-generate { width: 100%; justify-content: center; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+  }
+
+  @media (max-width: 380px) {
+    .header-text h1 { font-size: 0.95rem; }
+    .url-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-badge">
+      <!-- Kejaksaan-inspired scales of justice icon -->
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="6" r="2.5" fill="#E8C547"/>
+        <rect x="15" y="8" width="2" height="16" fill="#E8C547"/>
+        <rect x="7" y="9" width="18" height="1.5" rx="0.75" fill="rgba(255,255,255,0.7)"/>
+        <line x1="7" y1="9.75" x2="11" y2="14" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+        <line x1="25" y1="9.75" x2="21" y2="12" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+        <ellipse cx="10" cy="14.5" rx="3.5" ry="1.5" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+        <ellipse cx="22" cy="12.5" rx="3.5" ry="1.5" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+        <rect x="12" y="24" width="8" height="2" rx="1" fill="rgba(255,255,255,0.5)"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Link Converter &amp; Shortener</h1>
+      <p>Generator Tautan Resmi Media Sosial</p>
+    </div>
+    <span class="header-badge">Farrasai</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Platform Selector -->
+  <p class="section-label">Pilih Platform</p>
+  <div class="platform-grid" role="group" aria-label="Pilih platform media sosial">
+    <button class="platform-btn active" data-platform="whatsapp" aria-pressed="true">
+      <div class="active-dot"></div>
+      <div class="platform-icon icon-wa">
+        <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </div>
+      <span class="pname">WhatsApp</span>
+    </button>
+    <button class="platform-btn" data-platform="telegram" aria-pressed="false">
+      <div class="active-dot"></div>
+      <div class="platform-icon icon-tg">
+        <svg viewBox="0 0 24 24" fill="#229ED9"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </div>
+      <span class="pname">Telegram</span>
+    </button>
+    <button class="platform-btn" data-platform="instagram" aria-pressed="false">
+      <div class="active-dot"></div>
+      <div class="platform-icon icon-ig">
+        <svg viewBox="0 0 24 24"><defs><linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFDC80"/><stop offset="30%" stop-color="#F56040"/><stop offset="60%" stop-color="#C13584"/><stop offset="100%" stop-color="#833AB4"/></linearGradient></defs><path fill="url(#ig-grad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </div>
+      <span class="pname">Instagram</span>
+    </button>
+    <button class="platform-btn" data-platform="x" aria-pressed="false">
+      <div class="active-dot"></div>
+      <div class="platform-icon icon-x">
+        <svg viewBox="0 0 24 24" fill="#0F1419"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </div>
+      <span class="pname">X / Twitter</span>
+    </button>
+  </div>
+
+  <!-- Main Card -->
+  <div class="card">
+    <p class="section-label" style="margin-bottom:1rem;">Informasi Akun</p>
+
+    <div class="input-group">
+      <div class="input-wrap" id="input-wrap">
+        <span class="input-prefix" id="input-prefix">+62</span>
+        <input type="text" id="main-input" placeholder="Masukkan nomor WhatsApp" autocomplete="off" spellcheck="false" autocorrect="off">
+      </div>
+      <button class="btn-generate" id="btn-generate" onclick="generateURL()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+        Generate
+      </button>
+    </div>
+
+    <div class="error-msg" id="error-msg">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="error-text">Format tidak valid</span>
+    </div>
+
+    <!-- Result -->
+    <div class="result-section" id="result-section">
+      <div class="divider">URL Resmi</div>
+
+      <div class="url-row">
+        <span class="url-label">URL</span>
+        <span class="url-value" id="official-url-display">—</span>
+        <button class="btn-copy" id="btn-copy-official" onclick="copyText('official')" aria-label="Salin URL resmi">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Salin
+        </button>
+      </div>
+
+      <button class="btn-shorten" id="btn-shorten" onclick="shortenURL()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span id="shorten-text">Buat Shortlink</span>
+      </button>
+
+      <div class="api-error" id="api-error">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        <span id="api-error-text">Gagal membuat shortlink. Coba beberapa saat lagi.</span>
+      </div>
+
+      <!-- Shortlink Result -->
+      <div class="shortlink-box" id="shortlink-box">
+        <div class="shortlink-label-row">
+          <span class="section-label" style="margin:0;">Shortlink</span>
+          <span class="pill-badge">Siap Dibagikan</span>
+        </div>
+        <div class="shortlink-url-row">
+          <span class="shortlink-value" id="shortlink-display">—</span>
+          <button class="btn-copy-short" id="btn-copy-short" onclick="copyText('short')" aria-label="Salin shortlink">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin Link
+          </button>
+        </div>
+      </div>
+
+      <!-- QR Code -->
+      <div class="qr-section" id="qr-section">
+        <div class="divider">QR Code</div>
+        <div class="qr-inner">
+          <div id="qr-canvas"></div>
+          <div class="qr-info">
+            <p>QR Code dihasilkan dari shortlink di atas. Dapat dipindai menggunakan kamera smartphone untuk langsung membuka tautan.</p>
+            <button class="btn-qr-download" onclick="downloadQR()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh QR Code
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="tips-card">
+    <div class="tips-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <p id="tips-text"><strong>WhatsApp:</strong> Masukkan nomor tanpa tanda baca. Awalan <strong>08</strong> akan otomatis dikonversi ke <strong>628</strong>. Contoh: <em>081234567890</em></p>
+  </div>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 <strong>Farrasai</strong> &mdash; ID</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-text">Link berhasil disalin!</span>
+</div>
+
+<script>
+// ── STATE ──
+let currentPlatform = 'whatsapp';
+let officialURL = '';
+let shortURL = '';
+let qrInstance = null;
+
+// ── PLATFORM CONFIG ──
+const platforms = {
+  whatsapp: {
+    placeholder: 'Masukkan nomor WhatsApp',
+    tips: '<strong>WhatsApp:</strong> Masukkan nomor tanpa tanda baca. Awalan <strong>08</strong> akan otomatis dikonversi ke <strong>628</strong>. Contoh: <em>081234567890</em>',
+    hasPrefix: false,
+    validate: (v) => /^[0-9]{10,15}$/.test(v.replace(/[\s\-\(\)]/g, '')),
+    transform: (v) => {
+      v = v.replace(/[\s\-\(\)\.]/g, '');
+      if (v.startsWith('08')) v = '628' + v.slice(1);
+      else if (v.startsWith('8')) v = '62' + v;
+      return 'https://wa.me/' + v;
+    },
+    errorMsg: 'Nomor tidak valid. Masukkan 10–15 digit angka.'
+  },
+  telegram: {
+    placeholder: 'Masukkan username Telegram',
+    tips: '<strong>Telegram:</strong> Masukkan username tanpa simbol @. Panjang 5–32 karakter. Contoh: <em>kejariwonogiri</em>',
+    hasPrefix: false,
+    validate: (v) => /^[a-zA-Z0-9_]{5,32}$/.test(v.replace('@','')),
+    transform: (v) => 'https://t.me/' + v.replace('@','').trim(),
+    errorMsg: 'Username Telegram 5–32 karakter (huruf, angka, underscore).'
+  },
+  instagram: {
+    placeholder: 'Masukkan username Instagram',
+    tips: '<strong>Instagram:</strong> Masukkan username tanpa simbol @. Contoh: <em>kejariwonogiri</em>',
+    hasPrefix: false,
+    validate: (v) => /^[a-zA-Z0-9._]{1,30}$/.test(v.replace('@','')),
+    transform: (v) => 'https://instagram.com/' + v.replace('@','').trim(),
+    errorMsg: 'Format username Instagram tidak valid.'
+  },
+  x: {
+    placeholder: 'Masukkan username X / Twitter',
+    tips: '<strong>X / Twitter:</strong> Masukkan username tanpa simbol @. Maks. 15 karakter. Contoh: <em>kejariwonogiri</em>',
+    hasPrefix: false,
+    validate: (v) => /^[a-zA-Z0-9_]{1,15}$/.test(v.replace('@','')),
+    transform: (v) => 'https://x.com/' + v.replace('@','').trim(),
+    errorMsg: 'Format username X tidak valid (1–15 karakter).'
+  }
+};
+
+// ── PLATFORM SWITCH ──
+document.querySelectorAll('.platform-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.platform-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+    currentPlatform = btn.dataset.platform;
+
+    const cfg = platforms[currentPlatform];
+    const inp = document.getElementById('main-input');
+    inp.placeholder = cfg.placeholder;
+    inp.value = '';
+
+    const wrap = document.getElementById('input-wrap');
+    wrap.classList.toggle('has-prefix', !!cfg.hasPrefix);
+
+    document.getElementById('tips-text').innerHTML = cfg.tips;
+    hideError();
+    hideResults();
+  });
+});
+
+// ── GENERATE ──
+function generateURL() {
+  const inp = document.getElementById('main-input');
+  const raw = inp.value.trim();
+  const cfg = platforms[currentPlatform];
+
+  hideError();
+  hideResults();
+
+  if (!raw) {
+    showError('Data wajib diisi.');
+    inp.classList.add('error');
+    return;
+  }
+
+  inp.classList.remove('error');
+
+  const cleaned = raw.replace('@','');
+  if (!cfg.validate(cleaned.replace(/[\s\-\(\)]/g, ''))) {
+    showError(cfg.errorMsg);
+    inp.classList.add('error');
+    return;
+  }
+
+  officialURL = cfg.transform(cleaned);
+  shortURL = '';
+
+  document.getElementById('official-url-display').textContent = officialURL;
+  document.getElementById('result-section').classList.add('show');
+  document.getElementById('shortlink-box').classList.remove('show');
+  document.getElementById('qr-section').classList.remove('show');
+  document.getElementById('api-error').classList.remove('show');
+  document.getElementById('btn-shorten').disabled = false;
+  document.getElementById('shorten-text').textContent = 'Buat Shortlink';
+}
+
+// ── SHORTEN ──
+async function shortenURL() {
+  const btn = document.getElementById('btn-shorten');
+  const txt = document.getElementById('shorten-text');
+  const apiErr = document.getElementById('api-error');
+
+  btn.disabled = true;
+  apiErr.classList.remove('show');
+  txt.innerHTML = '';
+  const spinner = document.createElement('div');
+  spinner.className = 'spinner';
+  btn.appendChild(spinner);
+  txt.textContent = 'Memproses...';
+  btn.insertBefore(spinner, btn.firstChild);
+
+  try {
+    // Try TinyURL first
+    const url = await tryTinyURL(officialURL);
+    if (url) {
+      setShortlink(url);
+      return;
+    }
+  } catch(e) {}
+
+  try {
+    // Fallback: is.gd
+    const url = await tryIsGd(officialURL);
+    if (url) {
+      setShortlink(url);
+      return;
+    }
+  } catch(e) {}
+
+  // All failed
+  btn.disabled = false;
+  btn.querySelector('.spinner')?.remove();
+  txt.textContent = 'Coba Lagi';
+  document.getElementById('api-error-text').textContent = 'Gagal membuat shortlink. Periksa koneksi internet Anda.';
+  apiErr.classList.add('show');
+}
+
+async function tryTinyURL(url) {
+  const resp = await fetch('https://tinyurl.com/api-create.php?url=' + encodeURIComponent(url), {
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!resp.ok) return null;
+  const text = await resp.text();
+  if (text.startsWith('http')) return text.trim();
+  return null;
+}
+
+async function tryIsGd(url) {
+  const resp = await fetch('https://is.gd/create.php?format=simple&url=' + encodeURIComponent(url), {
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!resp.ok) return null;
+  const text = await resp.text();
+  if (text.startsWith('http')) return text.trim();
+  return null;
+}
+
+function setShortlink(url) {
+  shortURL = url;
+  const btn = document.getElementById('btn-shorten');
+  btn.querySelector('.spinner')?.remove();
+  document.getElementById('shorten-text').textContent = 'Buat Shortlink';
+  btn.disabled = false;
+
+  document.getElementById('shortlink-display').textContent = url;
+  document.getElementById('shortlink-box').classList.add('show');
+
+  generateQR(url);
+}
+
+// ── QR CODE ──
+function generateQR(url) {
+  const container = document.getElementById('qr-canvas');
+  container.innerHTML = '';
+  qrInstance = new QRCode(container, {
+    text: url,
+    width: 100,
+    height: 100,
+    colorDark: '#004D2E',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+  document.getElementById('qr-section').classList.add('show');
+}
+
+function downloadQR() {
+  const canvas = document.querySelector('#qr-canvas canvas');
+  if (!canvas) return;
+  const link = document.createElement('a');
+  link.download = 'qrcode-' + currentPlatform + '.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+// ── COPY ──
+function copyText(type) {
+  const text = type === 'official' ? officialURL : shortURL;
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Link berhasil disalin!');
+    const btn = type === 'official'
+      ? document.getElementById('btn-copy-official')
+      : document.getElementById('btn-copy-short');
+    btn.classList.add('copied');
+    setTimeout(() => btn.classList.remove('copied'), 2000);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Link berhasil disalin!');
+  });
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── HELPERS ──
+function showError(msg) {
+  document.getElementById('error-text').textContent = msg;
+  document.getElementById('error-msg').classList.add('show');
+}
+
+function hideError() {
+  document.getElementById('error-msg').classList.remove('show');
+  document.getElementById('main-input').classList.remove('error');
+}
+
+function hideResults() {
+  document.getElementById('result-section').classList.remove('show');
+}
+
+// Enter key support
+document.getElementById('main-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generateURL();
+});
+
+// Realtime clear error on type
+document.getElementById('main-input').addEventListener('input', () => {
+  if (document.getElementById('main-input').classList.contains('error')) {
+    hideError();
+  }
+});
+</script>
+</body>
+</html>

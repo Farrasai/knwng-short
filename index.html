@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Link Converter & Shortener</title>
+<title>Link Converter & Shortener — Kejaksaan Negeri Wonogiri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -225,6 +225,147 @@
   .icon-tg   { background: #E3F2FD; }
   .icon-ig   { background: #FCE4EC; }
   .icon-x    { background: #FAFAFA; border: 1px solid #EEE; }
+  .icon-web  { background: #EEF2FF; }
+
+  /* ── WEBSITE PLATFORM SPECIAL INPUTS ── */
+  .platform-grid { grid-template-columns: repeat(5, 1fr); }
+
+  .web-input-block {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .web-input-block.show { display: flex; }
+
+  .web-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .web-field-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .web-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  input[type="date"] {
+    height: 54px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 1rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--surface2);
+    transition: var(--transition);
+    outline: none;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  input[type="date"]:focus {
+    border-color: var(--green-main);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(0,107,63,0.10);
+  }
+
+  input[type="date"].error { border-color: #D32F2F; box-shadow: 0 0 0 3px rgba(211,47,47,0.10); }
+
+  .suffix-toggle {
+    display: flex;
+    gap: 6px;
+  }
+
+  .suffix-btn {
+    flex: 1;
+    height: 54px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-sec);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .suffix-btn.active-in {
+    background: #E8F5E9;
+    border-color: #43A047;
+    color: #1B5E20;
+    box-shadow: 0 0 0 2px rgba(67,160,71,0.15);
+  }
+
+  .suffix-btn.active-out {
+    background: #FFF3E0;
+    border-color: #FB8C00;
+    color: #7F3800;
+    box-shadow: 0 0 0 2px rgba(251,140,0,0.15);
+  }
+
+  .suffix-btn:not(.active-in):not(.active-out):hover {
+    background: var(--green-pale);
+    border-color: var(--green-border);
+  }
+
+  .nip-counter {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 2px;
+    transition: var(--transition);
+  }
+
+  .nip-counter.ok { color: var(--green-main); }
+  .nip-counter.warn { color: #C62828; }
+
+  .url-preview-bar {
+    background: var(--surface2);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    word-break: break-all;
+    line-height: 1.6;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+  }
+
+  .url-preview-bar .seg-fixed { color: var(--text-muted); }
+  .url-preview-bar .seg-nip   { color: #1565C0; font-weight: 600; }
+  .url-preview-bar .seg-date  { color: var(--green-main); font-weight: 600; }
+  .url-preview-bar .seg-suffix-in  { color: #2E7D32; font-weight: 600; }
+  .url-preview-bar .seg-suffix-out { color: #E65100; font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .platform-grid { grid-template-columns: repeat(3, 1fr); }
+    .suffix-toggle { flex-direction: column; }
+    .suffix-btn { height: 46px; }
+  }
+
+  @media (max-width: 380px) {
+    .platform-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 
   /* ── CARD ── */
   .card {
@@ -582,6 +723,90 @@
 
   .api-error.show { display: flex; }
 
+  /* ── TOMBOL BUKA DI TAB BARU (menonjol) ── */
+  .btn-open-tab {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: var(--green-main);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: 0 4px 16px rgba(0,107,63,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-open-tab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: var(--transition);
+  }
+
+  .btn-open-tab:hover {
+    background: var(--green-mid);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(0,107,63,0.32);
+  }
+
+  .btn-open-tab:hover::before { background: rgba(255,255,255,0.05); }
+  .btn-open-tab:active { transform: translateY(0); }
+
+  .btn-open-tab-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .btn-open-tab-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .btn-open-tab-text strong {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .btn-open-tab-text small {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+  }
+
+  .btn-open-tab-arrow {
+    width: 28px;
+    height: 28px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+
+  .btn-open-tab:hover .btn-open-tab-arrow {
+    background: rgba(255,255,255,0.22);
+    transform: translateX(2px);
+  }
+
   /* ── DIVIDER ── */
   .divider {
     display: flex;
@@ -679,16 +904,19 @@
   @media (max-width: 600px) {
     .header-inner { gap: 0.75rem; }
     .header-badge { display: none; }
-    .platform-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .platform-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .card { padding: 1.25rem; }
     .input-group { flex-direction: column; }
     .btn-generate { width: 100%; justify-content: center; }
     main { padding: 1.25rem 1rem 2.5rem; }
+    .suffix-toggle { flex-direction: column; }
+    .suffix-btn { height: 46px; }
   }
 
   @media (max-width: 380px) {
     .header-text h1 { font-size: 0.95rem; }
     .url-label { display: none; }
+    .platform-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -713,7 +941,7 @@
       <h1>Link Converter &amp; Shortener</h1>
       <p>Generator Tautan Resmi Media Sosial</p>
     </div>
-    <span class="header-badge">Farrasai</span>
+    <span class="header-badge">Kejari Wonogiri</span>
   </div>
 </header>
 
@@ -750,13 +978,20 @@
       </div>
       <span class="pname">X / Twitter</span>
     </button>
+    <button class="platform-btn" data-platform="website" aria-pressed="false">
+      <div class="active-dot"></div>
+      <div class="platform-icon icon-web">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <span class="pname">Absensi</span>
+    </button>
   </div>
 
   <!-- Main Card -->
   <div class="card">
     <p class="section-label" style="margin-bottom:1rem;">Informasi Akun</p>
 
-    <div class="input-group">
+    <div class="input-group" id="standard-input-group">
       <div class="input-wrap" id="input-wrap">
         <span class="input-prefix" id="input-prefix">+62</span>
         <input type="text" id="main-input" placeholder="Masukkan nomor WhatsApp" autocomplete="off" spellcheck="false" autocorrect="off">
@@ -765,6 +1000,50 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
         Generate
       </button>
+    </div>
+
+    <!-- Website / Absensi special input -->
+    <div class="web-input-block" id="web-input-block">
+
+      <div class="web-field-group">
+        <span class="web-field-label">NIP (18 digit)</span>
+        <input type="text" id="web-nip" placeholder="Contoh: 199610282020121013" maxlength="18" inputmode="numeric" autocomplete="off" spellcheck="false">
+        <div class="nip-counter" id="nip-counter">0 / 18 digit</div>
+      </div>
+
+      <div class="web-row">
+        <div class="web-field-group" style="flex:1;">
+          <span class="web-field-label">Tanggal Absen</span>
+          <input type="date" id="web-date">
+        </div>
+      </div>
+
+      <div class="web-field-group">
+        <span class="web-field-label">Jenis Absen</span>
+        <div class="suffix-toggle">
+          <button class="suffix-btn active-in" id="btn-in" onclick="setSuffix('in')" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/><path d="M5 21h14"/></svg>
+            Masuk (in)
+          </button>
+          <button class="suffix-btn" id="btn-out" onclick="setSuffix('out')" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 16 12 21 17 16"/><line x1="12" y1="21" x2="12" y2="9"/><path d="M5 3h14"/></svg>
+            Pulang (out)
+          </button>
+        </div>
+      </div>
+
+      <div class="web-field-group">
+        <span class="web-field-label">Preview URL</span>
+        <div class="url-preview-bar" id="web-url-preview">
+          <span id="web-preview-text" style="word-break:break-all;"></span>
+        </div>
+      </div>
+
+      <button class="btn-generate" style="width:100%;justify-content:center;height:50px;font-size:0.9rem;" onclick="generateURL()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+        Generate URL Absensi
+      </button>
+
     </div>
 
     <div class="error-msg" id="error-msg">
@@ -784,6 +1063,20 @@
           Salin
         </button>
       </div>
+
+      <!-- Tombol Buka di Tab Baru (khusus platform Absensi) -->
+      <a class="btn-open-tab" id="btn-open-tab" href="#" target="_blank" rel="noopener" style="display:none;">
+        <span class="btn-open-tab-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </span>
+        <span class="btn-open-tab-text">
+          <strong>Buka Foto di Tab Baru</strong>
+          <small>Lihat hasil foto absensi langsung dari server</small>
+        </span>
+        <span class="btn-open-tab-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+      </a>
 
       <button class="btn-shorten" id="btn-shorten" onclick="shortenURL()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -838,7 +1131,7 @@
 </main>
 
 <footer>
-  <p>&copy; 2026 <strong>Farrasai</strong> &mdash; ID</p>
+  <p>&copy; 2026 <strong>Kejaksaan Negeri Wonogiri</strong> &mdash; Semua hak dilindungi</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
@@ -891,8 +1184,44 @@ const platforms = {
     validate: (v) => /^[a-zA-Z0-9_]{1,15}$/.test(v.replace('@','')),
     transform: (v) => 'https://x.com/' + v.replace('@','').trim(),
     errorMsg: 'Format username X tidak valid (1–15 karakter).'
+  },
+  website: {
+    placeholder: '',
+    tips: '<strong>Absensi:</strong> Masukkan NIP <strong>18 digit</strong>, pilih tanggal, dan pilih jenis absen <strong>Masuk</strong> atau <strong>Pulang</strong>. URL akan dibuat otomatis sesuai format sistem absensi.',
+    hasPrefix: false,
+    isWebsite: true,
+    validate: () => true,
+    transform: () => '',
+    errorMsg: ''
   }
 };
+
+// ── WEBSITE STATE ──
+let webSuffix = 'in';
+
+function setSuffix(val) {
+  webSuffix = val;
+  const btnIn  = document.getElementById('btn-in');
+  const btnOut = document.getElementById('btn-out');
+  btnIn.classList.toggle('active-in',  val === 'in');
+  btnOut.classList.toggle('active-out', val === 'out');
+  btnIn.setAttribute('aria-pressed',  val === 'in');
+  btnOut.setAttribute('aria-pressed', val === 'out');
+  updateWebPreview();
+}
+
+function updateWebPreview() {
+  const nip  = (document.getElementById('web-nip')?.value || '').replace(/\D/g,'');
+  const date = document.getElementById('web-date')?.value || '';
+  const sfx  = webSuffix;
+  const base = 'https://storage-media.kejaksaanri.id/absen/upload/';
+  const nipPart  = nip  || '??????????????????';
+  const datePart = date || 'YYYY-MM-DD';
+  const sfxLabel = sfx === 'in' ? 'in.png' : 'out.png';
+  const sfxClass = sfx === 'in' ? 'seg-suffix-in' : 'seg-suffix-out';
+  document.getElementById('web-preview-text').innerHTML =
+    `<span class="seg-fixed">${base}</span><span class="seg-nip">${nipPart}</span><span class="seg-fixed">_</span><span class="seg-date">${datePart}</span><span class="seg-fixed">_</span><span class="${sfxClass}">${sfxLabel}</span>`;
+}
 
 // ── PLATFORM SWITCH ──
 document.querySelectorAll('.platform-btn').forEach(btn => {
@@ -906,12 +1235,25 @@ document.querySelectorAll('.platform-btn').forEach(btn => {
     currentPlatform = btn.dataset.platform;
 
     const cfg = platforms[currentPlatform];
-    const inp = document.getElementById('main-input');
-    inp.placeholder = cfg.placeholder;
-    inp.value = '';
+    const isWeb = !!cfg.isWebsite;
 
-    const wrap = document.getElementById('input-wrap');
-    wrap.classList.toggle('has-prefix', !!cfg.hasPrefix);
+    // Toggle standard vs website inputs
+    document.getElementById('standard-input-group').style.display = isWeb ? 'none' : '';
+    document.getElementById('web-input-block').classList.toggle('show', isWeb);
+
+    if (!isWeb) {
+      const inp = document.getElementById('main-input');
+      inp.placeholder = cfg.placeholder;
+      inp.value = '';
+      const wrap = document.getElementById('input-wrap');
+      wrap.classList.toggle('has-prefix', !!cfg.hasPrefix);
+    } else {
+      // Set today's date as default
+      const today = new Date().toISOString().split('T')[0];
+      const dateEl = document.getElementById('web-date');
+      if (!dateEl.value) dateEl.value = today;
+      updateWebPreview();
+    }
 
     document.getElementById('tips-text').innerHTML = cfg.tips;
     hideError();
@@ -921,6 +1263,11 @@ document.querySelectorAll('.platform-btn').forEach(btn => {
 
 // ── GENERATE ──
 function generateURL() {
+  if (currentPlatform === 'website') {
+    generateWebsiteURL();
+    return;
+  }
+
   const inp = document.getElementById('main-input');
   const raw = inp.value.trim();
   const cfg = platforms[currentPlatform];
@@ -953,6 +1300,61 @@ function generateURL() {
   document.getElementById('api-error').classList.remove('show');
   document.getElementById('btn-shorten').disabled = false;
   document.getElementById('shorten-text').textContent = 'Buat Shortlink';
+}
+
+function generateWebsiteURL() {
+  const nipEl  = document.getElementById('web-nip');
+  const dateEl = document.getElementById('web-date');
+  const nip    = nipEl.value.replace(/\D/g, '');
+  const date   = dateEl.value;
+
+  hideError();
+  hideResults();
+
+  let hasErr = false;
+
+  if (!nip) {
+    showError('NIP wajib diisi.');
+    nipEl.classList.add('error');
+    hasErr = true;
+  } else if (nip.length !== 18) {
+    showError('NIP harus tepat 18 digit angka. Saat ini: ' + nip.length + ' digit.');
+    nipEl.classList.add('error');
+    hasErr = true;
+  }
+
+  if (!date && !hasErr) {
+    showError('Tanggal wajib dipilih.');
+    dateEl.classList.add('error');
+    hasErr = true;
+  }
+
+  if (hasErr) return;
+
+  nipEl.classList.remove('error');
+  dateEl.classList.remove('error');
+
+  const sfx = webSuffix === 'in' ? 'in.png' : 'out.png';
+  officialURL = `https://storage-media.kejaksaanri.id/absen/upload/${nip}_${date}_${sfx}`;
+  shortURL = '';
+
+  document.getElementById('official-url-display').textContent = officialURL;
+  document.getElementById('result-section').classList.add('show');
+  document.getElementById('shortlink-box').classList.remove('show');
+  document.getElementById('qr-section').classList.remove('show');
+  document.getElementById('api-error').classList.remove('show');
+  document.getElementById('btn-shorten').disabled = false;
+  document.getElementById('shorten-text').textContent = 'Buat Shortlink';
+
+  // Tampilkan tombol buka di tab baru
+  loadImagePreview(officialURL);
+}
+
+// ── IMAGE PREVIEW LOADER ──
+function loadImagePreview(url) {
+  const btnTab = document.getElementById('btn-open-tab');
+  btnTab.href = url;
+  btnTab.style.display = 'flex';
 }
 
 // ── SHORTEN ──
@@ -1097,10 +1499,14 @@ function showError(msg) {
 function hideError() {
   document.getElementById('error-msg').classList.remove('show');
   document.getElementById('main-input').classList.remove('error');
+  document.getElementById('web-nip')?.classList.remove('error');
+  document.getElementById('web-date')?.classList.remove('error');
 }
 
 function hideResults() {
   document.getElementById('result-section').classList.remove('show');
+  const btnTab = document.getElementById('btn-open-tab');
+  if (btnTab) { btnTab.style.display = 'none'; btnTab.href = '#'; }
 }
 
 // Enter key support
@@ -1114,6 +1520,26 @@ document.getElementById('main-input').addEventListener('input', () => {
     hideError();
   }
 });
+
+// NIP input: digits only + live counter + preview
+document.getElementById('web-nip').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g, '').slice(0, 18);
+  const len = this.value.length;
+  const counter = document.getElementById('nip-counter');
+  counter.textContent = len + ' / 18 digit';
+  counter.className = 'nip-counter' + (len === 18 ? ' ok' : len > 0 ? ' warn' : '');
+  if (this.classList.contains('error')) hideError();
+  updateWebPreview();
+});
+
+// Date input: live preview
+document.getElementById('web-date').addEventListener('change', function() {
+  if (this.classList.contains('error')) hideError();
+  updateWebPreview();
+});
+
+// Init preview on load
+updateWebPreview();
 </script>
 </body>
 </html>
